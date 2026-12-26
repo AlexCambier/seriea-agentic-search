@@ -6,9 +6,6 @@ A language model stops learning at a fixed date, so on its own it cannot answer.
 help it, from no search at all to an agent that runs its own searches: 120 questions about Serie A, each asked at two
 dates, t0 = 1 September 2025 and t1 = 25 May 2026, with English Wikipedia as it was on that day.
 
-Final project work of Alexandre Benjamin Cambier, Master in Business Analytics and Data Science, POLIMI Graduate School
-of Management, 2025–2026.
-
 | [Slides](https://alexcambier.github.io/seriea-agentic-search/defence/) | [Interactive page](https://alexcambier.github.io/seriea-agentic-search/interactive/) |
 |:---:|:---:|
 | [<img src="docs/defence/previews/cover.png" alt="Keeping LLMs Current: the first slide" width="420">](https://alexcambier.github.io/seriea-agentic-search/defence/) | [<img src="docs/interactive/preview.png" alt="Seven Systems Compared: the seven systems answer the same question" width="420">](https://alexcambier.github.io/seriea-agentic-search/interactive/) |
