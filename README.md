@@ -21,6 +21,11 @@ the team directly above Cremonese in the Serie A table right now?", through all 
 and then block by block. Use the arrows or the ← → keys. The page is docs/index.html, a single file with no
 dependencies.
 
+## Defence presentation
+
+**[Open the slides](https://alexcambier.github.io/seriea-agentic-search/defence/)**: the 20 slides of the thesis
+defence. Use the → key or a click to move on. The page is docs/defence/index.html, a single file.
+
 The code is in code/:
 
 - systems.py: the seven systems, each answering a question at t0 or t1
