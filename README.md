@@ -4,31 +4,38 @@ Seven question-answering systems answer 120 questions about Serie A at two dates
 and t1 = 25 May 2026, and for many questions the right answer changes in between. The systems that search
 read English Wikipedia as it was on that date.
 
-- S0 closed book: the LLM answers from memory, without searching
-- S1 classical NLP: a keyword search, then a small model underlines the answer (no LLM)
-- S2 naive RAG: one search by meaning, then the LLM answers from what it found
-- S3 advanced RAG: both searches together, only the right season, the best passages first
-- S4 agentic RAG: the LLM searches by meaning as many times as it needs
-- S5 agentic search: the same agent, searching by keywords
-- S5+ agentic search + tables: S5 that can also read the official league tables
+| [Slides of the thesis defence](https://alexcambier.github.io/seriea-agentic-search/defence/) | [Interactive page](https://alexcambier.github.io/seriea-agentic-search/interactive/) |
+|:---:|:---:|
+| [![Keeping LLMs Current: the first slide](docs/defence/preview.png)](https://alexcambier.github.io/seriea-agentic-search/defence/) | [![Seven Systems Compared: the seven systems answer the same question](docs/interactive/preview.png)](https://alexcambier.github.io/seriea-agentic-search/interactive/) |
+| 20 slides, from the theory to the results | One question through all seven systems, step by step |
 
-## Interactive page
+**Contents:** [The seven systems](#the-seven-systems) · [Folders](#folders) · [Setup](#setup) ·
+[Run the experiment](#run-the-experiment) · [Results](#results)
 
-[![Seven Systems Compared: the seven systems answer the same question, step by step](docs/preview.png)](https://alexcambier.github.io/seriea-agentic-search/)
+## The seven systems
 
-**[Open the interactive page](https://alexcambier.github.io/seriea-agentic-search/)**: it follows one question, "Who coaches
-the team directly above Cremonese in the Serie A table right now?", through all seven systems, first side by side
-and then block by block. Use the arrows or the ← → keys. The page is docs/index.html, a single file with no
-dependencies.
+| System | How it answers | Right answers |
+|---|---|---:|
+| **S0** closed book | The LLM answers from memory, without searching | 0% |
+| **S1** classical NLP | A keyword search, then a small model underlines the answer (no LLM) | 4.6% |
+| **S2** naive RAG | One search by meaning, then the LLM answers from what it found | 22.1% |
+| **S3** advanced RAG | Both searches together, only the right season, the best passages first | 46.3% |
+| **S4** agentic RAG | The LLM searches by meaning as many times as it needs | 79.6% |
+| **S5** agentic search | The same agent, searching by keywords | 74.2% |
+| **S5+** agentic search + tables | S5 that can also read the official league tables | 86.3% |
 
-## Defence presentation
+Right answers are over all 120 questions at both dates. The full results are in [results/report.md](results/report.md).
 
-[![Keeping LLMs Current: the first slide of the thesis defence](docs/defence/preview.png)](https://alexcambier.github.io/seriea-agentic-search/defence/)
+## Folders
 
-**[Open the slides](https://alexcambier.github.io/seriea-agentic-search/defence/)**: the 20 slides of the thesis
-defence. Use the → key or a click to move on. The page is docs/defence/index.html, a single file.
+| Folder | What is inside |
+|---|---|
+| [code/](code/) | The seven systems, the experiment and the report |
+| [data/](data/) | The Wikipedia pages, the official matches and the questions |
+| [results/](results/) | The answers, the report and the figures |
+| [docs/](docs/) | The slides and the interactive page |
 
-The code is in code/:
+The files in code/:
 
 - systems.py: the seven systems, each answering a question at t0 or t1
 - experiment.py: the commands run and repeat (the systems answer) and evaluate (the judge grades the answers,
@@ -38,11 +45,9 @@ The code is in code/:
 - figures.py: the five figures of Chapter 6
 - app.py: a web page to try the systems
 
-The data they read is in data/.
+## Setup
 
-## Setup (Python 3.12)
-
-Run every command from the project folder, the one with this README.
+You need Python 3.12. Run every command from the project folder, the one with this README.
 
 ```
 python -m venv .venv
@@ -63,7 +68,7 @@ export FOOTBALL_DATA_TOKEN=...    # only to download the matches again (step 2)
 
 Then run `source .env` once in each new terminal, before the steps below.
 
-## Steps
+## Run the experiment
 
 Steps 1-3 are already done and their output is in data/: the experiment starts at step 4.
 Step 1 needs the pages to download, named as in data/wikipedia/pages.tsv (a club, or a title like "2025-26 Serie A").
@@ -79,6 +84,8 @@ Step 1 needs the pages to download, named as in data/wikipedia/pages.tsv (a club
 .venv/bin/python code/app.py                            # 5. a web page to try the systems: http://127.0.0.1:7860
 ```
 
+Good to know:
+
 - Each answer is saved as soon as it is ready, and a run skips the answers already saved: the full run does not
   ask the 10 questions of the quick check again, and a run that stops continues from where it stopped.
 - Each system answers several questions at a time (WORKERS in code/experiment.py, sized for the account's limit
@@ -87,6 +94,9 @@ Step 1 needs the pages to download, named as in data/wikipedia/pages.tsv (a club
 - Run evaluate after run and repeat have finished: the comparisons of report.md need every answer.
 - The first evaluate also measures how long the search indexes take to rebuild (several minutes) and keeps the
   seconds in results/index_times.json: delete it to measure them again.
+
+## Results
+
 - Everything lands in results/: answers.jsonl and repeat.jsonl (the answers), report.md, answers.tsv (every
   answer, one line per question and date) and figures/ (PNG and PDF).
 - report.md gives the main results of the thesis: Tables 6.1 and 6.2, the comparisons of Table 4.3, the wrong
