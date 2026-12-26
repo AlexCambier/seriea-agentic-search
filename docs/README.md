@@ -14,13 +14,13 @@ Each picture opens the presentation at that slide. Click or press → to move on
 
 | 1. The question | 2. The standard fix: RAG | 3. The seven systems |
 |:---:|:---:|:---:|
-| [<img src="defence/previews/question.png" alt="A question that looks easy: two facts in a chain" width="280">](https://alexcambier.github.io/seriea-agentic-search/defence/#question.1) | [<img src="defence/previews/rag.png" alt="Retrieval-augmented generation: update the library, not the model" width="280">](https://alexcambier.github.io/seriea-agentic-search/defence/#rag.1) | [<img src="defence/previews/systems.png" alt="The seven systems, from no search to agents" width="280">](https://alexcambier.github.io/seriea-agentic-search/defence/#systems.1) |
-| It takes two facts, and both change during the season | Give the model documents to read | From fixed steps to a model that decides |
+| [<img src="defence/previews/question.png" alt="A question that looks easy: two facts in a chain" width="260">](https://alexcambier.github.io/seriea-agentic-search/defence/#question.1) | [<img src="defence/previews/rag.png" alt="Retrieval-augmented generation: update the library, not the model" width="260">](https://alexcambier.github.io/seriea-agentic-search/defence/#rag.1) | [<img src="defence/previews/systems.png" alt="The seven systems, from no search to agents" width="260">](https://alexcambier.github.io/seriea-agentic-search/defence/#systems.1) |
+| Two facts in a chain | Documents for the model | Who decides each step |
 
 | 4. Freshness | 5. Complexity | 6. Index or keywords |
 |:---:|:---:|:---:|
-| [<img src="defence/previews/rq1.png" alt="Results on the questions about now, at the two dates" width="280">](https://alexcambier.github.io/seriea-agentic-search/defence/#rq1.1) | [<img src="defence/previews/rq2.png" alt="Results on the multi-hop questions" width="280">](https://alexcambier.github.io/seriea-agentic-search/defence/#rq2.1) | [<img src="defence/previews/rq3.png" alt="The same agent with a vector index or with keywords: accuracy, cost, time and index rebuild" width="280">](https://alexcambier.github.io/seriea-agentic-search/defence/#rq3.1) |
-| Searching helps, but agents can mistake the season | Searching again beats searching once | The index buys lower cost and speed |
+| [<img src="defence/previews/rq1.png" alt="Results on the questions about now, at the two dates" width="260">](https://alexcambier.github.io/seriea-agentic-search/defence/#rq1.1) | [<img src="defence/previews/rq2.png" alt="Results on the multi-hop questions" width="260">](https://alexcambier.github.io/seriea-agentic-search/defence/#rq2.1) | [<img src="defence/previews/rq3.png" alt="The same agent with a vector index or with keywords: accuracy, cost, time and index rebuild" width="260">](https://alexcambier.github.io/seriea-agentic-search/defence/#rq3.1) |
+| And the season trap | Searching again wins | What the index buys |
 
 ## The interactive page
 
