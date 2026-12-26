@@ -1,6 +1,6 @@
 # Slides and Interactive Page
 
-GitHub shows the pages in this folder as code. To see them, use the links or click a picture.
+Two pages to open in the browser: use the links or click a picture.
 
 | | What it is | Folder |
 |---|---|---|
