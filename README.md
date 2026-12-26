@@ -23,6 +23,8 @@ dependencies.
 
 ## Defence presentation
 
+[![Keeping LLMs Current: the first slide of the thesis defence](docs/defence/preview.png)](https://alexcambier.github.io/seriea-agentic-search/defence/)
+
 **[Open the slides](https://alexcambier.github.io/seriea-agentic-search/defence/)**: the 20 slides of the thesis
 defence. Use the → key or a click to move on. The page is docs/defence/index.html, a single file.
 
